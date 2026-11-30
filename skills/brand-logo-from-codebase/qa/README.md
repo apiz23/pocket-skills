@@ -36,3 +36,11 @@ Environment: macOS 15.8.3, Node 24.22.2, Python 3.15.2, Chromium 158 (Playwright
 ## Note on the bundled palette
 
 `assets/reference-field-instrument.svg`, the defaults inside `scripts/logo_tools.py`, and `references/react-framer.md` in `logo-splash-animation` still carry the example palette (`#2E4FC4`, `#FBF9EF`, `#F5C842`, `#D3D8E8`). This QA run passed `--palette`, `--src` and `--to` explicitly, so no example colour reached the test output. If this repo is meant to carry no brand-specific colours, these bundled defaults are where they live.
+
+## Verification update (2026-11-30 — Gemini 4 Neon)
+
+Re-tested `scripts/logo_tools.py` (`lint` and `colorways`) against `assets/reference-field-instrument.svg` on macOS using Gemini 4 Neon and fixed three script issues:
+
+1. **`--allow-radius` now permits rounded stroke caps/joins.** Previously only `<rect rx/ry>` was exempted, causing soft-brand SVGs with `stroke-linecap="round"` or `stroke-linejoin="round"` to fail `lint`.
+2. **`add_bg()` handles comma/multi-space and missing `viewBox` safely.** Previously a comma-separated or missing `viewBox` raised an `AttributeError`.
+3. **`flat` colorway now emits `none` for `bg`, `hl`, and `acc`.** Previously it substituted opaque paper hex (`#FBF9EF`), leaving visible off-white fills/strokes on dark or coloured surfaces. Re-verified with `logo_tools.py lint` (`PASS`).

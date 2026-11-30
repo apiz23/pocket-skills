@@ -29,3 +29,8 @@ Copy this skill folder into your agent's skills directory, or ask the agent to r
 Markdown and CSV are the defaults. Request standalone HTML or a print-ready PDF when useful, and ask for the codebase theme if you want the export to match the feature under test. If the build is unknown, the handoff states the best available reference, such as a reviewed commit or spec revision, and asks which deployment to use when needed.
 
 See the [case format](references/format.md) and [worked example](references/example.md).
+
+## Verification (2026-11-30 — Gemini 4 Neon)
+
+- Tested end-to-end on the `pasted-login-lockout` case from `evals/evals.json` and validated with `python3 -I evals/lint_cases.py` (`PASS`, 3 cases).
+- Fixed a priority contradiction in [references/example.md](references/example.md): `QA-003` (README status badge) was set to `High` while its own note specified capping priority at `Medium`; updated to `Medium`.

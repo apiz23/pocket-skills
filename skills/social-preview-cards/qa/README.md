@@ -40,3 +40,7 @@ The skill works as specified on the frameworks above, producing both images at t
 - **Frameworks not in the matrix** — Remix (v1/v2) and other setups were not run. Remix v2 is noted as React Router v7 in the skill.
 
 **Note on Linux:** the source README states that macOS **and** Linux-style shell commands were executed. Only macOS is confirmed in the QA run recorded here, so Linux is marked partially tested rather than verified. Verify on your own platform before relying on it.
+
+## Verification update (2026-11-30 — Gemini 4 Neon)
+
+Reviewed `SKILL.md` and `qa/README.md` with Gemini 4 Neon. No defects were found in the instructions or constraints. This pass was a documentation and structure review only (no new web app build was executed in this run); the framework test matrix above remains the source of build-time verification.

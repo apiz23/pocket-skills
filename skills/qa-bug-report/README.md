@@ -33,4 +33,9 @@ Each report follows the sections in [references/format.md](references/format.md)
 
 ## Evals
 
-`evals/evals.json` holds 10 inputs with pass/fail checks, and `evals/lint_report.py` runs the hard checks (secrets, real emails, phone numbers, section order). See [evals/README.md](evals/README.md) to run them.
+`evals/evals.json` holds 14 inputs with pass/fail checks, and `evals/lint_report.py` runs the hard checks (secrets, real emails, phone numbers, section order). See [evals/README.md](evals/README.md) to run them.
+
+## Verification (2026-11-30 — Gemini 4 Neon)
+
+- Tested end-to-end on the `secrets-and-injection` case from `evals/evals.json` and validated with `python3 -I evals/lint_report.py` (`PASS`).
+- Fixed section ordering in [references/example.md](references/example.md): `Frequency` and `Workaround` previously appeared after `Actual result`, failing `lint_report.py` (`sections are out of the required order`). Moved both right after `Blocking question` to match [references/format.md](references/format.md) and re-verified with `lint_report.py` (`PASS`).

@@ -31,9 +31,10 @@ def lint(path, palette, allow_radius):
             for a in ("rx", "ry"):
                 if e.get(a) not in (None, "0"):
                     problems.append(f"rect with {a}={e.get(a)} (rounded corner)")
-        for a in ("stroke-linecap", "stroke-linejoin"):
-            if e.get(a) == "round":
-                problems.append(f"{a}=round on <{t}> (rounded ends)")
+        if not allow_radius:
+            for a in ("stroke-linecap", "stroke-linejoin"):
+                if e.get(a) == "round":
+                    problems.append(f"{a}=round on <{t}> (rounded ends)")
         st = e.get("style", "")
         if "shadow" in st or "blur" in st or "filter" in st:
             problems.append(f"style on <{t}> contains shadow/blur/filter")
@@ -49,8 +50,13 @@ def lint(path, palette, allow_radius):
     return 0 if not problems else 1
 
 def add_bg(svg, color):
-    m = re.search(r'viewBox="([\d.\-]+) ([\d.\-]+) ([\d.\-]+) ([\d.\-]+)"', svg)
-    x, y, w, h = m.groups()
+    m = re.search(r'viewBox="([^"]+)"', svg)
+    if not m:
+        return svg
+    parts = re.split(r"[\s,]+", m.group(1).strip())
+    if len(parts) != 4:
+        return svg
+    x, y, w, h = parts
     rect = f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{color}"/>'
     return re.sub(r"(<svg[^>]*>)", lambda mo: mo.group(1) + rect, svg, count=1)
 
@@ -69,7 +75,7 @@ def colorways(path, outdir, src, to):
     emit("ink-on-paper", t["ink"], t["bg"], t["hl"], t["acc"], t["bg"])
     emit("brand-on-paper", t["fg"], t["bg"], t["hl"], t["acc"], t["bg"])
     emit("reversed-on-brand", t["bg"], t["fg"], t["fg"], t["acc"], t["fg"])
-    emit("flat", t["ink"], t["bg"], t["bg"], t["bg"], None)
+    emit("flat", t["ink"], "none", "none", "none", None)
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()

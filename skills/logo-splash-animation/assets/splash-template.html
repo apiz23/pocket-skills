@@ -29,7 +29,7 @@
 {{SVG}}
 </button>
 <script>
-  const DONE_MS = {{DONE_MS}};
+  const DONE_MS = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 50 : {{DONE_MS}};
   const splash = document.getElementById("splash");
   const fire = () => window.dispatchEvent(new CustomEvent("splash:done"));
   let timer = setTimeout(fire, DONE_MS);

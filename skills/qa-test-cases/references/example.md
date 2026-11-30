@@ -64,7 +64,7 @@ Assumptions: a status badge shows "Not open to work" when the `BADGE_STATUS` env
 
 ### QA-003 — Status badge shows the default text
 
-- **Priority:** High
+- **Priority:** Medium
 - **Platform:** Web
 - **Precondition:** Applies when `BADGE_STATUS` is not set on the tested deployment.
 - **Test Data:** None.

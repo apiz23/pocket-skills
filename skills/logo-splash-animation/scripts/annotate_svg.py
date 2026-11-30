@@ -8,7 +8,7 @@ Shapes with both fill and stroke are split: fill pops, stroke draws.
 Delay order = document order, so write the SVG in construction order
 (structure -> measurement -> signal -> accent). Reorder the SVG, not this script.
 """
-import argparse, copy, pathlib, re
+import argparse, copy, html as html_lib, pathlib, re
 import xml.etree.ElementTree as ET
 
 NS = "http://www.w3.org/2000/svg"
@@ -76,7 +76,7 @@ def main():
             raise SystemExit(f"annotate_svg.py: error: {a.svg} has no viewBox and no numeric width/height")
         vb_attr = f"0 0 {w:g} {h:g}"
         root.set("viewBox", vb_attr)
-    vb = [float(x) for x in vb_attr.split()]
+    vb = [float(x) for x in re.split(r"[\s,]+", vb_attr.strip())]
     scan_at = round(last + 0.1, 2)
     if a.scan:
         stroke_color = next((c.get("stroke") for _, c, _ in shapes if not none(c.get("stroke"))), "#000")
@@ -88,7 +88,7 @@ def main():
 
     svg = ET.tostring(root, encoding="unicode")
     html = pathlib.Path(__file__).resolve().parent.parent.joinpath("assets", "splash-template.html").read_text()
-    for k, v in {"{{SVG}}": svg, "{{BG}}": a.bg, "{{TITLE}}": a.title,
+    for k, v in {"{{SVG}}": svg, "{{BG}}": a.bg, "{{TITLE}}": html_lib.escape(a.title, quote=True),
                  "{{SCAN_AT}}": str(scan_at), "{{DONE_MS}}": str(int((last + 0.2) * 1000))}.items():
         html = html.replace(k, v)
     pathlib.Path(a.out).write_text(html)

@@ -41,3 +41,11 @@ Environment: macOS 15.8.3, Node 24.22.2, Python 3.15.2, Chromium 158 (Playwright
 ## Related
 
 The reference palette used in `references/react-framer.md` is documented as a finding in the [brand-logo-from-codebase QA notes](../brand-logo-from-codebase/qa/README.md). It was left untouched to preserve byte-for-byte fidelity.
+
+## Verification update (2026-11-30 — Gemini 4 Neon)
+
+Re-tested `scripts/annotate_svg.py` (`--total 3.2 --scan`) against `brand-logo-from-codebase/assets/reference-field-instrument.svg` (58 shapes, `~4.3s`) and special-character `--title` inputs using Gemini 4 Neon, and fixed three edge cases:
+
+1. **HTML escaping for `--title`.** `annotate_svg.py` now escapes `a.title` with `html.escape(..., quote=True)` before substituting into `<title>` and `aria-label`. Verified with `--title 'Foo & "Bar"'`.
+2. **Comma-separated `viewBox` support.** `annotate_svg.py` now splits `viewBox` with `re.split(r"[\s,]+", ...)` instead of whitespace-only `.split()`.
+3. **Reduced-motion `DONE_MS` in `assets/splash-template.html`.** When `prefers-reduced-motion: reduce` is active, `splash:done` now fires in `50ms` instead of waiting the full animation duration.

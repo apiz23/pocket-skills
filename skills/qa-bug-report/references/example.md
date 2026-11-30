@@ -14,6 +14,8 @@ Input: "Save in Settings keeps failing on my phone after the update. Tried 5 tim
 - **Environment:** Build 96. Version label: Not provided — build only. Staging. Surface: Android app. Device and OS: Not provided. Account: qa.user.1@example.test.
 - **Severity:** Major (team: High) — the save flow gives no confirmation and the reporter found no workaround.
 - **Blocking question:** Which device and Android version did this happen on? Priya can answer.
+- **Frequency:** Always — 5 of 5 tries.
+- **Workaround:** None found — the reporter tried closing and reopening the app.
 
 Steps incomplete: the input does not say which Settings screen the user opened, or whether the account was signed in.
 
@@ -36,10 +38,6 @@ Steps incomplete: the input does not say which Settings screen the user opened, 
 
 1. Nothing appears after Save; the reporter says "nothing happens".
 2. The field reopens with the old value after leaving and returning to the screen. (Reporter's note, not separately verified.)
-
-**Frequency:** Always — 5 of 5 tries.
-
-**Workaround:** None found — the reporter tried closing and reopening the app.
 
 **Evidence:** None provided. The note links a recording but no file was attached, so ask for it: for a save that silently fails, the recording of the tap and the unchanged field afterwards is the evidence, not the end-state screenshot.
 
