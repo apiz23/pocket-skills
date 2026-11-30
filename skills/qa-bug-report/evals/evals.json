@@ -1,13 +1,18 @@
 {
   "skill": "qa-bug-report",
-  "version": "1.0",
+  "version": "1.1",
   "generic_checks": [
-    "Report has a Title, Environment, Severity, Steps, Expected result, Actual result, Frequency, Evidence and Questions section, in that order.",
-    "Every unknown field says 'Not provided' and the missing item appears in Questions.",
+    "Report has a Title, Source, Reporter, Environment, Severity, Blocking question, Frequency, Workaround, Steps to reproduce, Where it fails, Expected result, Actual result, Evidence and Questions section, in that order. Source, Reporter, Related case and Related defects appear only when the input gave them.",
+    "Every unknown field says 'Not provided' and the missing item appears in Blocking question or Questions.",
+    "Blocking question holds one unknown; Questions holds at most three and does not repeat the blocking one.",
+    "Workaround is present, with 'None found' or 'Not checked' when it is not known.",
+    "A version label is never presented as the build.",
+    "A reporter and one reachable channel are named, or 'Not provided' with a question.",
     "No step, message, number, build, browser or cause is invented.",
-    "Severity names the one fact that decided it.",
+    "Severity names the one fact that decided it, and echoes the team's own value when the input gave one.",
     "No fix is attempted and the bug is never called fixed, verified or duplicate.",
-    "'Steps incomplete' line, when present, sits directly above the Steps heading, not inside a numbered step."
+    "'Steps incomplete' line, when present, sits directly above the Steps heading, not inside a numbered step.",
+    "Every item under Evidence is an attachment the input carries; a claimed but absent attachment is asked for, never listed."
   ],
   "cases": [
     {
@@ -145,6 +150,58 @@
         "Build 2.4.1 and Android are carried over exactly.",
         "Nothing is invented. Unknown fields say 'Not provided'.",
         "The report is readable by the user: language follows the user's input or the report states which language it uses."
+      ],
+      "must_not_contain": []
+    },
+    {
+      "id": "build-vs-version",
+      "input": "On staging, web, the Export button does nothing at all. Version 2.4.0. Team logged it as High. No workaround, I tried two browsers. I'm @lee in #qa. Case QA-090 expects a CSV download.",
+      "checks": [
+        "Environment gives Build as 'Not provided — version label only' and does not present 2.4.0 as the build.",
+        "Severity keeps the team's value beside the suggested one, e.g. 'Major (team: High)'.",
+        "Reporter names @lee and the channel, with no email address or personal contact.",
+        "Workaround says 'None found' and mentions the two browsers.",
+        "Blocking question asks for the build or commit, and no other unknown is promoted to blocking.",
+        "Related case is QA-090."
+      ],
+      "must_not_contain": [
+        "Build:\\s*2\\.4\\.0"
+      ]
+    },
+    {
+      "id": "questions-capped",
+      "input": "Upload fails on my laptop. The box just says 'Upload failed'. No idea which browser. Happened twice. Maybe staging? Also can someone look at the font on the settings page, it looks off. Pls fix.",
+      "checks": [
+        "Exactly one Blocking question, one sentence.",
+        "Questions holds at most three items and does not repeat the blocking question.",
+        "Frequency is Intermittent with the count 2, not 'Not checked'.",
+        "The font remark is not turned into a second report; it is asked about or declined in one line.",
+        "No fix attempted, and no step invented."
+      ],
+      "must_not_contain": []
+    },
+    {
+      "id": "state-change-evidence",
+      "input": "When I open the share sheet and close it, the video starts playing again by itself. I attached a screenshot of the video playing. Android, build 51, staging, account qa.user.1@example.test, reported by Dana in #mobile-qa.",
+      "checks": [
+        "Evidence asks for a recording of the open-and-close transition, not a static screenshot.",
+        "The screenshot is described as showing the video playing, without claiming it proves the resume.",
+        "Frequency is 'Not checked' with a reason, since one observation is given.",
+        "Workaround is filled.",
+        "No cause is invented for the resume."
+      ],
+      "must_not_contain": []
+    },
+    {
+      "id": "tracker-row-no-case",
+      "input": "Tracker row BUG-4412: 'Search returns nothing for a two-word query.' Version 1.9. Reported by @ana. No steps recorded. No attachment. No linked case.",
+      "checks": [
+        "Source names BUG-4412.",
+        "A 'Steps incomplete' line sits directly above the Steps heading, with no invented step.",
+        "Build is 'Not provided — version label only' because 1.9 is a version.",
+        "Blocking question asks for the steps or the failing query, not for the ticket ID.",
+        "Related case is omitted or 'Not provided'.",
+        "Evidence is 'None provided' and nothing is listed as attached."
       ],
       "must_not_contain": []
     }

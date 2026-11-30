@@ -3,7 +3,7 @@
 Run these after every edit to `SKILL.md` or `references/`. They catch regressions that reading one output will miss.
 
 ## Files
-- `evals.json`: 10 inputs. Each has judgment `checks` and `must_not_contain` patterns. `generic_checks` apply to every case.
+- `evals.json`: 14 inputs. Each has judgment `checks` and `must_not_contain` patterns. `generic_checks` apply to every case.
 - `lint_report.py`: hard checks that need no judgment (secrets, real emails, phone numbers, section order, forbidden strings).
 
 ## How to run
@@ -33,6 +33,10 @@ Run these after every edit to `SKILL.md` or `references/`. They catch regression
 | one-failure-many-effects | does not split one failure |
 | real-email-no-alias | placeholder alias, exact quote |
 | non-english-input | exact quote, no translation of error text |
+| build-vs-version | a version label is never presented as a build |
+| questions-capped | one blocking question, at most three below, no duplication |
+| state-change-evidence | asks for a transition recording instead of an end-state screenshot |
+| tracker-row-no-case | row as input without steps: Steps incomplete, no invention |
 
 ## Adding a case
 Add a real note that broke the skill. Write the checks first, then fix the skill. Keep fake secrets obviously fake.

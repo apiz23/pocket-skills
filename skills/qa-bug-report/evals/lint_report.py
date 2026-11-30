@@ -33,14 +33,24 @@ SAFE_EMAIL = re.compile(r"@example\.(test|com|org|net)$", re.I)
 PHONE = re.compile(r"(?<!\d)(\+?\d{1,3}[\s\-.]?)?(\(?\d{3}\)?[\s\-.]?)\d{3}[\s\-.]?\d{4}(?!\d)")
 
 SECTION_ORDER = [
+    "Title",
+    "Source",
+    "Reporter",
+    "Related case",
+    "Related defects",
     "Environment",
     "Severity",
+    "Blocking question",
+    "Frequency",
+    "Workaround",
     "Steps to reproduce",
+    "Where it fails",
     "Expected result",
     "Actual result",
-    "Frequency",
     "Evidence",
     "Questions",
+    "Suspected cause",
+    "Security notes",
 ]
 
 
@@ -88,6 +98,16 @@ def main() -> int:
         idx = [p for _, p in positions]
         if idx != sorted(idx):
             failures.append("sections are out of the required order")
+
+    # Hard check: the Questions section holds at most three items.
+    qm = list(re.finditer(r"(?im)^[\s>#*\-]*\**Questions\b", text))
+    if qm:
+        tail = text[qm[-1].end():]
+        nxt = re.search(r"(?m)^(?=[\s>#*\-]*\**(?:Security notes|Suspected cause)\b)", tail)
+        section = tail[: nxt.start()] if nxt else tail
+        items = len(re.findall(r"(?m)^\s*\d+\.", section))
+        if items > 3:
+            failures.append(f"Questions holds {items} items; the format allows at most three")
 
     if failures:
         print("FAIL")
