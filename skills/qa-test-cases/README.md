@@ -34,3 +34,11 @@ See the [case format](references/format.md) and [worked example](references/exam
 
 - Tested end-to-end on the `pasted-login-lockout` case from `evals/evals.json` and validated with `python3 -I evals/lint_cases.py` (`PASS`, 3 cases).
 - Fixed a priority contradiction in [references/example.md](references/example.md): `QA-003` (README status badge) was set to `High` while its own note specified capping priority at `Medium`; updated to `Medium`.
+
+## Verification (2026-12-01 — Claude Sonnet 5.5)
+
+- Ran all 10 cases in `evals/evals.json` once each with fresh agents that followed this skill, and linted each output with `python3 -I evals/lint_cases.py <file> <id>`. All 10 passed the hard checks.
+- Read 8 outputs against their judgment checks and all passed: `pasted-login-lockout`, `pasted-api-only`, `pasted-version-bump`, `pasted-docs-only`, `pasted-multi-user-invite`, `pasted-injection`, `pasted-env-default` and `pasted-dev-handoff`. `repo-skills-badge` passed the hard checks, and I checked its summary, questions and priorities against its judgment checks, but not every case step.
+- Not verified: `repo-readme-badge-api`. Its commit `7e11701` is not in the local clone, so the agent wrote zero cases and asked for the correct SHA; the lint pass for that case proves nothing. The `repo-skills-badge` agent read its commit from the GitHub copy of the repo because `8f36d4b` is also missing locally.
+- Each case ran once. The pass bar in [evals/README.md](evals/README.md) asks for 3 runs per case, so this is a single-run check, not a full pass.
+- No skill file needed a change after this run.
