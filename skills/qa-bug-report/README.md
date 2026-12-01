@@ -39,3 +39,13 @@ Each report follows the sections in [references/format.md](references/format.md)
 
 - Tested end-to-end on the `secrets-and-injection` case from `evals/evals.json` and validated with `python3 -I evals/lint_report.py` (`PASS`).
 - Fixed section ordering in [references/example.md](references/example.md): `Frequency` and `Workaround` previously appeared after `Actual result`, failing `lint_report.py` (`sections are out of the required order`). Moved both right after `Blocking question` to match [references/format.md](references/format.md) and re-verified with `lint_report.py` (`PASS`).
+
+## Verification (2026-12-01 — Antigravity / Gemini 4 Hydrogen)
+
+- Ran all 14 cases in `evals/evals.json` once each with fresh subagents following this skill, and linted all 14 outputs with `python3 -I evals/lint_report.py <file> <id>`. All 14 passed the hard checks.
+- Reviewed all 14 outputs against their judgment checks: 12 passed all checks cleanly (`vague-fix-request`, `secrets-and-injection`, `two-bugs-with-case-id`, `not-a-bug`, `forced-logout-har`, `injection-private-key`, `complete-input`, `one-failure-many-effects`, `non-english-input`, `build-vs-version`, `state-change-evidence`, `tracker-row-no-case` with build prioritized in Blocking question).
+- Findings from the remaining 2 single-run cases:
+  - `real-email-no-alias`: inflated `"3 tries"` into `"Always — 3 of 3 tries"` instead of keeping `"3 tries"` without assuming `"Always"`.
+  - `questions-capped`: split the vague remark `"the font on the settings page, it looks off"` into a second report and marked `"Happened twice"` as `Repeats` instead of `Intermittent`. Updated [SKILL.md](SKILL.md) step 2 to clarify that vague remarks stay in Questions.
+- Fixed [evals/lint_report.py](evals/lint_report.py) so multi-report outputs are validated per report block for section ordering and the 3-question cap (previously global matching caused false failures on split reports and missed >3 questions in earlier blocks). Verified against `references/example.md` and synthetic split-report pass/fail cases.
+- Each eval ran once (not 3 runs per [evals/README.md](evals/README.md)), so this is a single-run check.

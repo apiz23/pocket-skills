@@ -60,6 +60,12 @@ Each skill folder has its own documentation:
 - [qa-test-cases README](skills/qa-test-cases/README.md) · [developer-to-QA workflow](skills/qa-test-cases/README.md#from-developer-to-qa)
 - [qa-bug-report README](skills/qa-bug-report/README.md) · [eval suite](skills/qa-bug-report/evals/README.md)
 
+## Contributors
+
+- **Muhammad Hafizuddin ([apiz23](https://github.com/apiz23))** — author and maintainer
+- **Claude** (Anthropic) — skill authoring, evals, and verification
+- **Antigravity (`agy`)** (Google Gemini) — script hardening, QA testing, and documentation updates
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
