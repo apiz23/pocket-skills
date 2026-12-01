@@ -86,28 +86,43 @@ def main() -> int:
             if re.search(pattern, text):
                 failures.append(f"forbidden text from eval '{case['id']}' found: /{pattern}/")
 
-    # Order check applies only to text that looks like a report.
-    # Match section names only where they start a line (as a heading or a bold field),
-    # so a word like "Questions" inside a sentence does not count.
-    def heading_pos(name: str) -> int:
-        m = re.search(rf"(?im)^[\s>#*\-]*\**{re.escape(name)}\b", text)
+    # Order and Questions checks apply per report block so split outputs are
+    # validated individually instead of mixing sections across reports.
+    section_names = "|".join(re.escape(s) for s in SECTION_ORDER)
+    split_pat = re.compile(
+        rf"(?im)^(?=(?:#{{1,3}}\s+(?!(?:{section_names})(?:\s*\([^)]*\))?\s*:?\s*$)|[\s>*\-]*\*\*Title\b))"
+    )
+    raw_blocks = [b for b in split_pat.split(text) if b.strip()]
+
+    def heading_pos(block: str, name: str) -> int:
+        m = re.search(rf"(?im)^[\s>#*\-]*\**{re.escape(name)}\b", block)
         return m.start() if m else -1
 
-    positions = [(s, heading_pos(s)) for s in SECTION_ORDER if heading_pos(s) != -1]
-    if len(positions) >= 4:
-        idx = [p for _, p in positions]
-        if idx != sorted(idx):
-            failures.append("sections are out of the required order")
+    report_blocks = [
+        b for b in raw_blocks if sum(1 for s in SECTION_ORDER if heading_pos(b, s) != -1) >= 5
+    ]
+    if not report_blocks:
+        report_blocks = [text]
 
-    # Hard check: the Questions section holds at most three items.
-    qm = list(re.finditer(r"(?im)^[\s>#*\-]*\**Questions\b", text))
-    if qm:
-        tail = text[qm[-1].end():]
-        nxt = re.search(r"(?m)^(?=[\s>#*\-]*\**(?:Security notes|Suspected cause)\b)", tail)
-        section = tail[: nxt.start()] if nxt else tail
-        items = len(re.findall(r"(?m)^\s*\d+\.", section))
-        if items > 3:
-            failures.append(f"Questions holds {items} items; the format allows at most three")
+    for idx_report, block in enumerate(report_blocks, start=1):
+        positions = [(s, heading_pos(block, s)) for s in SECTION_ORDER if heading_pos(block, s) != -1]
+        if len(positions) >= 4:
+            idx = [p for _, p in positions]
+            if idx != sorted(idx):
+                label = f"report {idx_report}: " if len(report_blocks) > 1 else ""
+                failures.append(f"{label}sections are out of the required order")
+
+        for qm in re.finditer(r"(?im)^[\s>#*\-]*\**Questions\b", block):
+            tail = block[qm.end():]
+            nxt = re.search(
+                r"(?im)^(?=[\s>#*\-]*\**(?:Security notes|Suspected cause)\b|Redacted:|---+\s*$|#{1,3}\s+)",
+                tail,
+            )
+            section = tail[: nxt.start()] if nxt else tail
+            items = len(re.findall(r"(?m)^\s*\d+\.", section))
+            if items > 3:
+                label = f"report {idx_report}: " if len(report_blocks) > 1 else ""
+                failures.append(f"{label}Questions holds {items} items; the format allows at most three")
 
     if failures:
         print("FAIL")

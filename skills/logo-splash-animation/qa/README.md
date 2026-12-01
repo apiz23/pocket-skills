@@ -49,3 +49,9 @@ Re-tested `scripts/annotate_svg.py` (`--total 3.2 --scan`) against `brand-logo-f
 1. **HTML escaping for `--title`.** `annotate_svg.py` now escapes `a.title` with `html.escape(..., quote=True)` before substituting into `<title>` and `aria-label`. Verified with `--title 'Foo & "Bar"'`.
 2. **Comma-separated `viewBox` support.** `annotate_svg.py` now splits `viewBox` with `re.split(r"[\s,]+", ...)` instead of whitespace-only `.split()`.
 3. **Reduced-motion `DONE_MS` in `assets/splash-template.html`.** When `prefers-reduced-motion: reduce` is active, `splash:done` now fires in `50ms` instead of waiting the full animation duration.
+
+## Verification update (2026-12-01 — Antigravity / Gemini 4 Hydrogen)
+
+Updated `scripts/annotate_svg.py` and verified with a synthetic fill+stroke SVG carrying `id` and inline `style`:
+1. **`merge_style()` preserves existing inline `style`** instead of overwriting it when adding `--t` / `--d` CSS custom properties.
+2. **No duplicate `id` on split fill+stroke shapes:** `twin.attrib.pop("id", None)` drops `id` from the cloned fill `pop` element so DOM IDs stay unique.

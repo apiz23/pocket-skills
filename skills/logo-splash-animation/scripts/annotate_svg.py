@@ -29,6 +29,10 @@ def collect(e, inh, parent, out):
 
 def none(v): return v is None or v.lower() in ("none", "transparent")
 
+def merge_style(e, extra):
+    prev = (e.get("style") or "").strip().rstrip(";")
+    e.set("style", f"{prev};{extra}" if prev else extra)
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("svg"); ap.add_argument("out")
@@ -55,17 +59,17 @@ def main():
         e.set("fill", fill); e.set("stroke", stroke)
         if "stroke-width" in cur: e.set("stroke-width", cur["stroke-width"])
         if has_fill and has_stroke:
-            twin = copy.deepcopy(e); twin.set("stroke", "none")
-            twin.set("class", "pop"); twin.set("style", f"--t:{t}s")
+            twin = copy.deepcopy(e); twin.set("stroke", "none"); twin.attrib.pop("id", None)
+            twin.set("class", "pop"); merge_style(twin, f"--t:{t}s")
             parent.insert(list(parent).index(e), twin)
             e.set("fill", "none"); has_fill = False
         if has_stroke:
-            e.set("class", "draw"); e.set("pathLength", "1"); e.set("style", f"--t:{t}s;--d:{dur:.2f}s")
+            e.set("class", "draw"); e.set("pathLength", "1"); merge_style(e, f"--t:{t}s;--d:{dur:.2f}s")
             if tag(e) == "circle":
                 tr = f'rotate(-90 {e.get("cx","0")} {e.get("cy","0")})'
                 e.set("transform", (e.get("transform", "") + " " + tr).strip())
         elif has_fill:
-            e.set("class", "pop"); e.set("style", f"--t:{t}s")
+            e.set("class", "pop"); merge_style(e, f"--t:{t}s")
 
     vb_attr = root.get("viewBox")
     if not vb_attr:
