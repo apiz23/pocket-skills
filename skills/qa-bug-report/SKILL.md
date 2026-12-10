@@ -3,7 +3,7 @@ name: qa-bug-report
 description: Turn a rough bug note, log excerpt or test failure into a clean, reproducible bug report. Use when a tester or developer asks to write, clean up or split a bug report.
 license: MIT
 metadata:
-  version: "1.1"
+  version: "1.1.1"
 ---
 
 # QA bug report
