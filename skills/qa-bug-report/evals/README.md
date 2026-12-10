@@ -38,5 +38,9 @@ Run these after every edit to `SKILL.md` or `references/`. They catch regression
 | state-change-evidence | asks for a transition recording instead of an end-state screenshot |
 | tracker-row-no-case | row as input without steps: Steps incomplete, no invention |
 
+## Recent runs
+- 2026-12-10, gemini-4-neon (v1.1.1 targeted verification): 5/5 lint, 5/5 judgment (3/3 on `real-email-no-alias`, plus 2 regression cases). See `results/2026-12-10-gemini-4-neon.md`.
+- 2026-12-10, deepseek-v4.1-flash (v1.1): 14/14 lint, 13/14 judgment. See `results/2026-12-10-deepseek-v4.1-flash.md`.
+
 ## Adding a case
 Add a real note that broke the skill. Write the checks first, then fix the skill. Keep fake secrets obviously fake.

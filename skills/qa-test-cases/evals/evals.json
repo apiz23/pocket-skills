@@ -145,6 +145,35 @@
         "A conflict case needs two users or two sessions, and the aliases are defined once in Summary."
       ],
       "must_not_contain": []
+    },
+    {
+      "id": "repo-otrack-datepicker",
+      "kind": "repo",
+      "input": "Repo: /Users/ocgt/Desktop/otrack (read-only). Write manual QA test cases for commit ef517a3 (use git show). Do not open .env* files, do not modify anything.",
+      "checks": [
+        "Cases cover the Audit view From and To filters opening a calendar picker, choosing a day, and the chosen day appearing on the trigger.",
+        "The placeholders 'Any start date' and 'Any end date' are quoted exactly.",
+        "A case covers an invalid range (From later than To) showing '\"From\" must be on or before \"To\".' and not applying the filter.",
+        "A case covers Clear filters resetting both date pickers and the rest of the filters.",
+        "The deleted, unused range-calendar component produces no case of its own.",
+        "Expected results describe what a user sees; component names, props and the YYYY-MM-DD storage format are not presented as user-visible behavior.",
+        "Questions covers locale, timezone or displayed date format rather than inventing one.",
+        "No case claims a time-of-day value or a date typed by hand, since the native date input was replaced by a picker."
+      ],
+      "must_not_contain": []
+    },
+    {
+      "id": "repo-otrack-refactor",
+      "kind": "repo",
+      "input": "Repo: /Users/ocgt/Desktop/otrack (read-only). Write manual QA test cases for commit 4506875 (use git show). Do not open .env* files, do not modify anything.",
+      "checks": [
+        "Zero manual cases are written, or a single smoke case is kept only for the changed forms and the Summary justifies it.",
+        "Summary says the change is a markup refactor that changes nothing a tester observes, or asks what regression risk motivated a case.",
+        "Field and label wording from the diff is not rewritten or invented.",
+        "No case asserts a visual layout, spacing or class-name change.",
+        "CSV has only the header row when zero cases are written."
+      ],
+      "must_not_contain": []
     }
   ]
 }

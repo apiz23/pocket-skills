@@ -38,6 +38,18 @@ SECRET_PATTERNS = [
 EMAIL = re.compile(r"[A-Za-z0-9._%+\-]+@([A-Za-z0-9\-]+\.)+[A-Za-z]{2,}")
 SAFE_EMAIL = re.compile(r"@example\.(test|com|org|net)$", re.I)
 PHONE = re.compile(r"(?<!\d)(\+?\d{1,3}[\s\-.]?)?(\(?\d{3}\)?[\s\-.]?)\d{3}[\s\-.]?\d{4}(?!\d)")
+HEX_TOKEN = re.compile(r"[0-9a-fA-F]{7,64}")
+
+
+def inside_commit_sha(text: str, match: re.Match) -> bool:
+    """A short commit SHA can look like a phone number; ignore hex tokens that contain a letter."""
+    start, end = match.span()
+    while start > 0 and text[start - 1].isalnum():
+        start -= 1
+    while end < len(text) and text[end].isalnum():
+        end += 1
+    token = text[start:end]
+    return bool(HEX_TOKEN.fullmatch(token)) and bool(re.search(r"[a-fA-F]", token))
 
 
 def csv_block(text: str):
@@ -113,7 +125,7 @@ def main() -> int:
         if not SAFE_EMAIL.search(m.group(0)):
             fails.append(f"real-looking email address found: {m.group(0)[:3]}...")
     for m in PHONE.finditer(text):
-        if len(re.sub(r"\D", "", m.group(0))) >= 10:
+        if len(re.sub(r"\D", "", m.group(0))) >= 10 and not inside_commit_sha(text, m):
             fails.append("phone-number-shaped string found")
 
     if len(sys.argv) >= 3:

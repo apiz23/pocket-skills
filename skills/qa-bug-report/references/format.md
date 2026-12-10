@@ -12,7 +12,7 @@ Give each report these sections, in order.
 6. **Environment** — one line per item, each "Not provided" when the input does not give it: build, version label, environment, surface, device and OS or browser, account alias. **A version number is not a build.** When the input gives only a version, write "Build: Not provided — version label only" and ask.
 7. **Severity** — Critical, Major or Minor, plus the one fact that drove it, and the team's own value beside it when the input carries one: `Major (team: High)`. See "Severity".
 8. **Blocking question** — the single unknown without which no correct fix can be written, in one sentence, with who can answer it. Write "None" when the report is complete.
-9. **Frequency** — Always, Intermittent, Once (reported on a date), Repeats, or Not checked. See "Frequency".
+9. **Frequency** — Always, Intermittent, a stated count, Once (reported on a date), Repeats, or Not checked. See "Frequency".
 10. **Workaround** — "None found", the steps a user can take, or "Not checked". Always present: it decides whether the defect can ship.
 11. **Steps to reproduce** — numbered actions using visible labels. Start from where a user starts. Include only steps the input supports.
 12. **Where it fails** — two labelled lines: `Failing step:` the step number and its text; `Last step that passed:` the number before it. Both "Not provided" when the input gives no order.
@@ -45,6 +45,7 @@ State the fact that decided it: "blocks sign-in, no workaround stated". When the
 
 - **Always** — every attempt. Give the count when the input has one ("5 of 5 runs").
 - **Intermittent** — "sometimes", "now and then". Add the count if given ("3 of 5 tries").
+- **Stated count only** — when the input gives only a count (for example `3 tries` or `2 of 2`) without saying "every time", "each time" or "sometimes", write the stated count as given and do not upgrade it to `Always`.
 - **Once (reported on <date>)** — a single report with no repeat count. The date is the record's, not today's.
 - **Repeats** — a later note says it still happens. Say who tested it again and when the input gives it.
 - **Not checked** — nobody tried it twice. Say why ("single observation, no retest").
