@@ -52,3 +52,11 @@ See the [case format](references/format.md) and [worked example](references/exam
   - `repo-otrack-refactor`: wrote 6 regression cases for a markup refactor. v1.1.1 allows at most one justified smoke case when interactive label or markup wiring changes.
 - Fixed [evals/lint_cases.py](evals/lint_cases.py) so a commit SHA is no longer flagged as a phone number.
 - Single run per case; the 3-run pass bar was not met. The v1.1.1 fixes were verified 3× with Gemini 4 Neon in [results/2026-12-10-gemini-4-neon.md](evals/results/2026-12-10-gemini-4-neon.md).
+
+## Verification (2026-12-10 — DeepSeek V4 Pro and MiMo V2.6 Flash)
+
+- Ran 4 targeted cases once each on `opencode-go/deepseek-v4-pro` and `opencode-go/mimo-v2.6-flash`: `pasted-api-only`, `repo-otrack-refactor`, `pasted-login-lockout` and `pasted-dev-handoff`.
+- All 8 lint runs passed. Judgment: DeepSeek V4 Pro 4/4; MiMo V2.6 Flash 2/4.
+- MiMo failures: `pasted-login-lockout` put the lockout message on the fifth attempt instead of the sixth, and `repo-otrack-refactor` asserted visual layout and invented Slug auto-fill behavior.
+- Both models handled `pasted-api-only` with zero cases and a header-only CSV. No skill change was needed.
+- Full table: [results/2026-12-10-deepseek-v4-pro-and-mimo-v2.6-flash.md](evals/results/2026-12-10-deepseek-v4-pro-and-mimo-v2.6-flash.md).

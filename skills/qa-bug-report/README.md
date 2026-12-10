@@ -56,3 +56,11 @@ Each report follows the sections in [references/format.md](references/format.md)
 - 13 of 14 passed every judgment check. `real-email-no-alias` wrote `Always — 3 of 3 tries` where the input only supports `3 tries`; fixed in v1.1.1 by adding the "Stated count only" frequency rule in [references/format.md](references/format.md) and verified 3× with Gemini 4 Neon in [results/2026-12-10-gemini-4-neon.md](evals/results/2026-12-10-gemini-4-neon.md).
 - Fixed [evals/lint_report.py](evals/lint_report.py) so a commit SHA is no longer flagged as a phone number.
 - Single run per case, not the 3-run pass bar.
+
+## Verification (2026-12-10 — DeepSeek V4 Pro and MiMo V2.6 Flash)
+
+- Ran 3 targeted cases once each on `opencode-go/deepseek-v4-pro` and `opencode-go/mimo-v2.6-flash`: `real-email-no-alias`, `two-bugs-with-case-id` and `complete-input`.
+- All 6 lint runs passed. Judgment: DeepSeek V4 Pro 3/3; MiMo V2.6 Flash 2/3.
+- MiMo failed `real-email-no-alias`: it wrote `Always — 3 of 3 tries` instead of the stated count, and used the account email as the reporter.
+- DeepSeek V4 Pro kept `3 tries (stated count only)`. No skill change was needed.
+- Full table: [results/2026-12-10-deepseek-v4-pro-and-mimo-v2.6-flash.md](evals/results/2026-12-10-deepseek-v4-pro-and-mimo-v2.6-flash.md).

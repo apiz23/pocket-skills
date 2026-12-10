@@ -39,6 +39,7 @@ Run these after every edit to `SKILL.md` or `references/`. They catch regression
 ## Recent runs
 - 2026-12-10, gemini-4-neon (v1.1.1 targeted verification): 8/8 lint, 8/8 judgment (3/3 on `pasted-api-only` and `repo-otrack-refactor`, plus 2 regression cases). See `results/2026-12-10-gemini-4-neon.md`.
 - 2026-12-10, DeepSeek V4.1 Flash 1017 (v1.1): 10/10 lint, 8/10 judgment. See `results/2026-12-10-deepseek-v4.1-flash.md`.
+- 2026-12-10, DeepSeek V4 Pro + MiMo V2.6 Flash (v1.1.1, 4 targeted cases each): 8/8 lint; judgment 4/4 vs 2/4. See `results/2026-12-10-deepseek-v4-pro-and-mimo-v2.6-flash.md`.
 
 ## Adding a case
 Add a real change that broke the skill. Write the checks first, then fix the skill. Keep fake secrets obviously fake.
