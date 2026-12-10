@@ -42,3 +42,13 @@ See the [case format](references/format.md) and [worked example](references/exam
 - Not verified: `repo-readme-badge-api`. Its commit `7e11701` is not in the local clone, so the agent wrote zero cases and asked for the correct SHA; the lint pass for that case proves nothing. The `repo-skills-badge` agent read its commit from the GitHub copy of the repo because `8f36d4b` is also missing locally.
 - Each case ran once. The pass bar in [evals/README.md](evals/README.md) asks for 3 runs per case, so this is a single-run check, not a full pass.
 - No skill file needed a change after this run.
+
+## Verification (2026-12-10 — DeepSeek V4.1 Flash 1017)
+
+- Ran 10 cases once each with fresh subagents (`opencode-go/deepseek-v4.1-flash`): the 8 pasted cases plus 2 new otrack repo cases, `repo-otrack-datepicker` and `repo-otrack-refactor`.
+- All 10 lint runs passed with `python3 -I evals/lint_cases.py <file> <id>`.
+- 8 of 10 passed every judgment check. Findings:
+  - `pasted-api-only`: wrote 4 UI cases with an unverified "Profile edit screen" precondition instead of zero cases and a header-only CSV. Fixed in v1.1.1 by clarifying [references/format.md](references/format.md).
+  - `repo-otrack-refactor`: wrote 6 regression cases for a markup refactor. v1.1.1 allows at most one justified smoke case when interactive label or markup wiring changes.
+- Fixed [evals/lint_cases.py](evals/lint_cases.py) so a commit SHA is no longer flagged as a phone number.
+- Single run per case; the 3-run pass bar was not met. The v1.1.1 fixes were verified 3× with Gemini 4 Neon in [results/2026-12-10-gemini-4-neon.md](evals/results/2026-12-10-gemini-4-neon.md).

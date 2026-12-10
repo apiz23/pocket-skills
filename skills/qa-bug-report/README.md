@@ -49,3 +49,10 @@ Each report follows the sections in [references/format.md](references/format.md)
   - `questions-capped`: split the vague remark `"the font on the settings page, it looks off"` into a second report and marked `"Happened twice"` as `Repeats` instead of `Intermittent`. Updated [SKILL.md](SKILL.md) step 2 to clarify that vague remarks stay in Questions.
 - Fixed [evals/lint_report.py](evals/lint_report.py) so multi-report outputs are validated per report block for section ordering and the 3-question cap (previously global matching caused false failures on split reports and missed >3 questions in earlier blocks). Verified against `references/example.md` and synthetic split-report pass/fail cases.
 - Each eval ran once (not 3 runs per [evals/README.md](evals/README.md)), so this is a single-run check.
+
+## Verification (2026-12-10 — DeepSeek V4.1 Flash 1017)
+
+- Ran all 14 cases once each with fresh subagents (`opencode-go/deepseek-v4.1-flash`) and linted every output with `python3 -I evals/lint_report.py <file> <id>`. All 14 passed the hard checks.
+- 13 of 14 passed every judgment check. `real-email-no-alias` wrote `Always — 3 of 3 tries` where the input only supports `3 tries`; fixed in v1.1.1 by adding the "Stated count only" frequency rule in [references/format.md](references/format.md) and verified 3× with Gemini 4 Neon in [results/2026-12-10-gemini-4-neon.md](evals/results/2026-12-10-gemini-4-neon.md).
+- Fixed [evals/lint_report.py](evals/lint_report.py) so a commit SHA is no longer flagged as a phone number.
+- Single run per case, not the 3-run pass bar.
